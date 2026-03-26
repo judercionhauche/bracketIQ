@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero glass compact">
+    <div>
+        <div class="eyebrow">Team Intelligence Profile</div>
+        <h1>{{ team.team }}</h1>
+        <p>{{ team.region }} Region · Seed {{ team.seed }}</p>
+    </div>
+    <div class="hero-badge">Title Odds: <strong>{{ '%.1f'|format(team.title_prob * 100) }}%</strong></div>
+</section>
+
+<section class="card-grid">
+    <div class="metric-card glass"><span>Sweet 16</span><strong>{{ '%.1f'|format(team.sweet16_prob * 100) }}%</strong></div>
+    <div class="metric-card glass"><span>Elite 8</span><strong>{{ '%.1f'|format(team.elite8_prob * 100) }}%</strong></div>
+    <div class="metric-card glass"><span>Final Four</span><strong>{{ '%.1f'|format(team.final4_prob * 100) }}%</strong></div>
+    <div class="metric-card glass"><span>AdjEM</span><strong>{{ '%.1f'|format(team.adj_em) }}</strong></div>
+</section>
+
+<section class="two-col">
+    <div class="glass panel">{{ radar_chart|safe }}</div>
+    <div class="glass panel">
+        <div class="panel-title">Scouting Snapshot</div>
+        <div class="detail-grid">
+            <div><span>Offensive Efficiency</span><strong>{{ '%.1f'|format(team.off_eff) }}</strong></div>
+            <div><span>Defensive Efficiency</span><strong>{{ '%.1f'|format(team.def_eff) }}</strong></div>
+            <div><span>WAB</span><strong>{{ '%.1f'|format(team.wab) }}</strong></div>
+            <div><span>SOS</span><strong>{{ '%.1f'|format(team.sos) }}</strong></div>
+            <div><span>Experience</span><strong>{{ '%.1f'|format(team.experience) }}</strong></div>
+            <div><span>Q1 Wins</span><strong>{{ team.q1_wins }}</strong></div>
+            <div><span>eFG%</span><strong>{{ '%.1f'|format(team.efg_pct) }}</strong></div>
+            <div><span>TOV%</span><strong>{{ '%.1f'|format(team.turnover_pct) }}</strong></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

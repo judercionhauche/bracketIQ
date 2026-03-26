@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BracketIQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <div class="bg-grid"></div>
+    <div class="app-shell">
+        <aside class="sidebar glass">
+            <div>
+                <div class="brand">Bracket<span>IQ</span></div>
+                <div class="mm-logo-card">
+                    <img class="mm-logo-img" src="{{ url_for('static', filename='img/march_madness_logo.png') }}" alt="March Madness Logo" />
+                </div>
+                <p class="brand-sub">March Madness Intelligence Engine</p>
+                <div class="status-card">
+                    <span class="status-dot"></span>
+                    <div>
+                        <div class="tiny-label">System status</div>
+                        <div class="tiny-value">Live simulation ready</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('models.model_insights') }}">Model Insights</a>
+                <a href="{{ url_for('simulation.simulation') }}">Simulation Room</a>
+                <a href="{{ url_for('simulation.bracket') }}">Bracket Board</a>
+                <a href="/controller.html">Controller</a>
+            </nav>
+            <div class="sidebar-bkgphoto"></div>
+            <div class="sidebar-footer">
+                <div class="tiny-label">Built for Datathon</div>
+            </div>
+        </aside>
+        <main class="content-area">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

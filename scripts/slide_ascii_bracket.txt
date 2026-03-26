@@ -1,0 +1,21 @@
+ASCII Bracket Example (Path Dependence):
+
+Round of 64      Round of 32      Sweet 16      Elite 8      Final 4      Champ
+
+Team A ──┐
+         ├─┐
+Team B ──┘ │
+           ├─┐
+Team C ──┐ │ │
+         ├─┘ │
+Team D ──┘   │
+             ├─ Team A path 1
+Team E ──┐   │
+         ├─┐ │
+Team F ──┘ │ │
+           ├─┘
+Team G ──┐ │
+         ├─┘
+Team H ──┘
+
+* Team A's path can change in each simulation, showing path dependence.

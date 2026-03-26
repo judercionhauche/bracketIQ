@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="presentation-hero simple-bg">
+    <h1 class="presentation-title">Live Presentation Mode</h1>
+    <div class="presentation-cards">
+        <div class="giant-card champion-card">
+            <div class="giant-label">Predicted Champion</div>
+            <div class="giant-team">{{ cards.predicted_champion }}</div>
+            <div class="giant-percent">{{ '%.1f'|format(cards.champion_probability * 100) }}%</div>
+        </div>
+        <div class="giant-card final-four-card">
+            <div class="giant-label">Final Four Favorite</div>
+            <div class="giant-team">{{ cards.final_four_favorite }}</div>
+        </div>
+        <div class="giant-card upset-card">
+            <div class="giant-label">High-volatility Team</div>
+            <div class="giant-team">{{ cards.upset_alert }}</div>
+        </div>
+    </div>
+    <div class="presentation-actions">
+        <a class="presentation-btn" href="{{ url_for('main.dashboard') }}">Back to Dashboard</a>
+        <a class="presentation-btn" href="{{ url_for('simulation.simulation') }}">Simulation Room</a>
+    </div>
+    <div class="presentation-story">
+        <h2>Why our model picks {{ cards.predicted_champion }}</h2>
+        <ul class="story-list">
+            <li>Elite efficiency and résumé metrics</li>
+            <li>Strong region path and matchup probabilities</li>
+            <li>Top simulation-based title odds</li>
+            <li>Monte Carlo engine: not just one bracket, but thousands</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

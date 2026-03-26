@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="insights-hero-bg hero glass compact">
+    <div>
+        <div class="eyebrow">Model Trust Center</div>
+        <h1>Model Insights</h1>
+        <p>Validation, feature importance, and the logic behind the predictions.</p>
+    </div>
+</section>
+
+<section class="two-col">
+    <div class="glass panel">{{ feature_importance_chart|safe }}</div>
+    <div class="glass panel">{{ model_metrics_chart|safe }}</div>
+</section>
+
+<section class="two-col">
+    <div class="glass panel">
+        <div class="panel-title">Top Drivers</div>
+        <div class="list-stack scroll-panel">
+            {% set explanations = {
+                "SEED_DIFF": "Seed Difference",
+                "HIGHER_SEED_A": "Higher Seed (Team A)",
+                "DIFF_KEN_KADJ_EM": "KenPom Adj. Efficiency Margin",
+                "DIFF_KEN_BADJ_EM": "Barttorvik Adj. Efficiency Margin",
+                "DIFF_KEN_KADJ_O": "KenPom Adj. Offensive Efficiency",
+                "DIFF_KEN_KADJ_D": "KenPom Adj. Defensive Efficiency",
+                "DIFF_KEN_BARTHAG": "Barttorvik Win Probability Rating",
+                "DIFF_KEN_EXP": "Team Experience",
+                "DIFF_KEN_TALENT": "Team Talent (Recruiting)",
+                "DIFF_KEN_3PT_PCT": "3PT %",
+                "DIFF_KEN_EFG_PCT": "Effective FG %",
+                "DIFF_KEN_TOV_PCT": "Turnover %",
+                "DIFF_KEN_OREB_PCT": "Offensive Rebound %",
+                "DIFF_RES_ELO": "Elo Rating",
+                "DIFF_RES_Q1_W": "Quadrant 1 Wins",
+                "DIFF_RES_Q1_PLUS_Q2_W": "Q1+Q2 Wins",
+                "DIFF_RES_Q3_Q4_L": "Q3+Q4 Losses",
+                "DIFF_TRK_SOS_RANK": "Strength of Schedule Rank",
+                "DIFF_TRK_TR_RATING": "TeamRankings Rating",
+                "DIFF_TRK_CONSISTENCY_TR_RATING": "TR Consistency Rating",
+                "DIFF_EVM_RELATIVE_RATING": "EvanMiya Relative Rating",
+                "DIFF_EVM_TRUE_TEMPO": "True Tempo",
+                "DIFF_EVM_KILLSHOTS_MARGIN": "Killshot Margin",
+                "DIFF_BALANCED_TOP_25_FLAG": "Balanced Top 25 Flag",
+                "DIFF_ELITE_DEFENSE_FLAG": "Elite Defense Flag",
+                "DIFF_ELITE_OFFENSE_FLAG": "Elite Offense Flag",
+                "DIFF_BAD_LOSS_FLAG": "Bad Loss Flag",
+                "DIFF_BATTLE_TESTED_FLAG": "Battle Tested Flag",
+                "ROUND_OF_64": "Round of 64",
+                "ROUND_OF_32": "Round of 32",
+                "SWEET_16": "Sweet 16",
+                "ELITE_8": "Elite 8",
+                "FINAL_4": "Final Four",
+                "TITLE_GAME": "Championship Game"
+            } %}
+            {% for row in features[:8] %}
+            <div class="list-card static">
+                <div><strong>{{ explanations.get(row.feature, row.feature) }}</strong></div>
+                <div class="pill">{{ '%.3f'|format(row.importance) }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="glass panel">
+        <div class="panel-title">Validation Metrics</div>
+        <div class="table-wrap scroll-panel">
+            <table>
+                <thead><tr><th>Year</th><th>Model</th><th>Accuracy</th><th>AUC</th><th>Brier</th><th>Log Loss</th></tr></thead>
+                <tbody>
+                    {% for row in metrics %}
+                    <tr>
+                        <td>{{ row.validation_year }}</td>
+                        <td>{{ row.model }}</td>
+                        <td>{{ '%.3f'|format(row.accuracy) }}</td>
+                        <td>{{ '%.3f'|format(row.auc) }}</td>
+                        <td>{{ '%.3f'|format(row.brier_score) }}</td>
+                        <td>{{ '%.3f'|format(row.log_loss) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

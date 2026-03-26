@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="bracket-hero-bg glass compact">
+    <div>
+        <div class="eyebrow">Bracket Board</div>
+        <h1>Region-by-Region Threat Map</h1>
+        <p>A quick board for showing seeds, advancement probabilities, and favorites by region.</p>
+    </div>
+</section>
+
+<section class="region-grid">
+    {% set display_regions = ['East', 'West', 'South', 'Midwest'] %}
+    {% for region in display_regions %}
+    <div class="glass panel">
+        <div class="panel-title">
+            {% if region == 'South' %}Midwest{% elif region == 'Midwest' %}South{% else %}{{ region }}{% endif %}
+        </div>
+        <div class="list-stack scroll-panel">
+            {% for row in board if row.region == region %}
+            <div class="list-card static">
+                <div>
+                    <strong>{{ row.team }}</strong>
+                    <div class="muted">Seed {{ row.seed }}</div>
+                </div>
+                <div class="badge-stack">
+                    <span class="mini-pill">FF {{ '%.0f'|format(row.final4_prob * 100) }}%</span>
+                    <span class="mini-pill">Title {{ '%.0f'|format(row.title_prob * 100) }}%</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-hero-bg">
+    <section class="hero hero-xl simple-bg">
+        <div class="hero-copy">
+            <h1>BracketIQ Insights</h1>
+            <div class="signal-row">
+                <div class="signal-card simple-card">
+                    <span class="signal-label">Predicted champion</span>
+                    <strong>{{ cards.predicted_champion }}</strong>
+                </div>
+                <div class="signal-card simple-card">
+                    <span class="signal-label">Best Final Four profile</span>
+                    <strong>{{ cards.final_four_favorite }}</strong>
+                </div>
+                <div class="signal-card simple-card">
+                    <span class="signal-label">High-volatility team</span>
+                    <strong>{{ cards.upset_alert }}</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="card-grid simple-bg">
+    <div class="metric-card simple-card">
+        <span>Champion Probability</span>
+        <strong class="count-up" data-target="{{ '%.1f'|format(cards.champion_probability * 100) }}">0.0%</strong>
+    </div>
+    <div class="metric-card simple-card">
+        <span>Final Four Favorite</span>
+        <strong>{{ cards.final_four_favorite }}</strong>
+    </div>
+    <div class="metric-card simple-card">
+        <span>Upset Alert</span>
+        <strong>{{ cards.upset_alert }}</strong>
+    </div>
+    <div class="metric-card simple-card">
+        <span>Tracked Teams</span>
+        <strong class="count-up" data-target="{{ cards.field_size }}">0</strong>
+    </div>
+</section>
+
+
+
+<section class="two-col dashboard-split">
+    <div class="glass panel chart-panel">{{ title_odds_chart|safe }}</div>
+    <div class="glass panel chart-panel">{{ final_four_chart|safe }}</div>
+</section>
+
+<!-- Refresh button at top right -->
+<div style="position: absolute; top: 24px; right: 36px; z-index: 10;">
+    <button id="refresh-dashboard-btn" class="ghost-btn small-btn">Refresh Data</button>
+</div>
+<section class="three-col">
+    <div class="glass panel">
+        <div class="panel-title">Final Four Command Board</div>
+        <div class="list-stack scroll-panel">
+            {% for row in top_final_four %}
+            <div class="list-card premium-card" style="display: flex; align-items: center;">
+                <a href="{{ url_for('teams.team_profile', slug=row.team|lower|replace(' ', '-')) }}" style="flex: 1; display: flex; align-items: center; text-decoration: none; color: inherit;">
+                    <div class="list-card-left">
+                        <div class="team-mark small" style="background: #fff; display: flex; align-items: center; justify-content: center;">
+                            <img src="{{ url_for('static', filename='img/' + row.logo_filename) }}" alt="{{ row.team }} Logo" style="max-width: 38px; max-height: 38px; width: auto; height: auto; display: block; border-radius: 10px;" onerror="this.style.display='none'" />
+                        </div>
+                        <div>
+                            <strong>{{ row.team }}</strong>
+                            <div class="muted">{{ row.region }} Region · Seed {{ row.seed }}</div>
+                        </div>
+                    </div>
+                    <div class="pill">{{ '%.1f'|format(row.final4_prob * 100) }}%</div>
+                </a>
+                                <button class="explain-btn" data-team="{{ row.team }}" data-feature="ALL" style="margin-left: 18px; align-self: center;">Explain</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="glass panel">
+        <div class="panel-title">Key insights</div>
+        <div class="argument-stack scroll-panel">
+            <div class="argument-item"><span>01</span><p>Seeds matter, but seed alone is not enough.</p></div>
+            <div class="argument-item"><span>02</span><p>Adjusted efficiency, résumé, and balance separate contenders from pretenders.</p></div>
+            <div class="argument-item"><span>03</span><p>We simulate the bracket because one bracket path should never stand in for a probability distribution.</p></div>
+        </div>
+    </div>
+
+<script src="{{ url_for('static', filename='js/refresh.js') }}"></script>
+</section>
+
+<!-- Modal for explanation (single instance, moved outside stacking context) -->
+<div id="explain-modal" class="explain-modal" style="display:none;">
+    <div class="explain-modal-content">
+        <span class="explain-modal-close">&times;</span>
+        <div id="explain-modal-body">Loading...</div>
+    </div>
+</div>
+
+<section class="glass panel">
+    <div class="section-header">
+        <div>
+            <div class="panel-title">Title Odds Table</div>
+        </div>
+        <a class="ghost-btn small-btn" href="{{ url_for('simulation.bracket') }}">Open Bracket Board</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Team</th><th>Seed</th><th>Region</th><th>AdjEM</th><th>Off</th><th>Def</th><th>Final Four</th><th>Title</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in comparison %}
+                <tr>
+                    <td><a href="{{ url_for('teams.team_profile', slug=row.team|lower|replace(' ', '-')) }}">{{ row.team }}</a></td>
+                    <td>{{ row.seed }}</td>
+                    <td>{{ row.region }}</td>
+                    <td>{{ '%.1f'|format(row.adj_em) }}</td>
+                    <td>{{ '%.1f'|format(row.off_eff) }}</td>
+                    <td>{{ '%.1f'|format(row.def_eff) }}</td>
+                    <td>{{ '%.1f'|format(row.final4_prob * 100) }}%</td>
+                    <td>{{ '%.1f'|format(row.title_prob * 100) }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

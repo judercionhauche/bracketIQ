@@ -1,0 +1,71 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="sim-hero-bg hero glass compact">
+    <div>
+        <div class="eyebrow">Simulation Room</div>
+        <h1>Monte Carlo Outlook</h1>
+    </div>
+</section>
+
+<!-- Refresh button at top right -->
+<div style="position: absolute; top: 24px; right: 36px; z-index: 10;">
+    <button id="refresh-simulation-btn" class="ghost-btn small-btn">Refresh Data</button>
+</div>
+<section class="two-col">
+    <div class="glass panel">
+        <div class="panel-title">Top Simulation Table</div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Team</th><th>Seed</th><th>AdjEM</th><th>Elite 8</th><th>Final Four</th><th>Title</th></tr></thead>
+                <tbody>
+                    {% for row in table[:12] %}
+                    <tr>
+                        <td>{{ row.team }}</td>
+                        <td>{{ row.seed }}</td>
+                        <td>{{ '%.1f'|format(row.adj_em) }}</td>
+                        <td>{{ '%.1f'|format(row.elite8_prob * 100) }}%</td>
+                        <td>{{ '%.1f'|format(row.final4_prob * 100) }}%</td>
+                        <td>{{ '%.1f'|format(row.title_prob * 100) }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="glass panel">
+        <div class="panel-title">Upset Watch</div>
+        <div class="list-stack">
+            {% for row in upset_watch %}
+            <div class="list-card static">
+                <div>
+                    <strong>{{ row.team }}</strong>
+                    <div class="muted">Seed {{ row.seed }} · {{ row.region }}</div>
+                </div>
+                <div class="pill">Volatile</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+<script src="{{ url_for('static', filename='js/refresh.js') }}"></script>
+</section>
+
+<section class="glass panel">
+    <div class="panel-title">Round of 64 Matchup Watch</div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Region</th><th>Matchup</th><th>Win Probabilities</th></tr></thead>
+            <tbody>
+                {% for row in first_round[:16] %}
+                <tr>
+                    <td>{{ row.REGION }}</td>
+                    <td>{{ row.TEAM_A }} ({{ row.SEED_A }}) vs {{ row.TEAM_B }} ({{ row.SEED_B }})</td>
+                    <td>{{ '%.1f'|format(row.TEAM_A_WIN_PROB * 100) }}% / {{ '%.1f'|format(row.TEAM_B_WIN_PROB * 100) }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
