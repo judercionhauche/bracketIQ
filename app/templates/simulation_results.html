@@ -56,16 +56,34 @@
     <div class="table-wrap">
         <table>
             <thead><tr><th>Region</th><th>Matchup</th><th>Win Probabilities</th></tr></thead>
-            <tbody>
-                {% for row in first_round[:16] %}
-                <tr>
-                    <td>{{ row.REGION }}</td>
-                    <td>{{ row.TEAM_A }} ({{ row.SEED_A }}) vs {{ row.TEAM_B }} ({{ row.SEED_B }})</td>
-                    <td>{{ '%.1f'|format(row.TEAM_A_WIN_PROB * 100) }}% / {{ '%.1f'|format(row.TEAM_B_WIN_PROB * 100) }}%</td>
-                </tr>
-                {% endfor %}
+            <tbody id="first-round-table-body">
+                <tr><td colspan="3">Loading...</td></tr>
             </tbody>
         </table>
     </div>
+    <script>
+    async function loadFirstRoundMatchups() {
+        const tbody = document.getElementById('first-round-table-body');
+        tbody.innerHTML = '<tr><td colspan="3">Loading...</td></tr>';
+        try {
+            const resp = await fetch('/api/first_round_matchups');
+            const data = await resp.json();
+            if (!Array.isArray(data) || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3">No data available</td></tr>';
+                return;
+            }
+            tbody.innerHTML = data.slice(0, 16).map(row => `
+                <tr>
+                    <td>${row.REGION}</td>
+                    <td>${row.TEAM_A} (${row.SEED_A}) vs ${row.TEAM_B} (${row.SEED_B})</td>
+                    <td>${(row.TEAM_A_WIN_PROB * 100).toFixed(1)}% / ${(row.TEAM_B_WIN_PROB * 100).toFixed(1)}%</td>
+                </tr>
+            `).join('');
+        } catch (e) {
+            tbody.innerHTML = '<tr><td colspan="3">Error loading data</td></tr>';
+        }
+    }
+    window.addEventListener('DOMContentLoaded', loadFirstRoundMatchups);
+    </script>
 </section>
 {% endblock %}
